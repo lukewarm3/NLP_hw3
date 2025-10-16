@@ -72,7 +72,7 @@ class LayerNorm(torch.nn.Module):
 def translate(src_encs, model, tokenizer, max_len=256) -> list[int]:
     BOS = tokenizer.numberize('<BOS>')
     EOS = tokenizer.numberize('<EOS>')
-    path = torch.full((max_len,), BOS, device=src_encs.device)
+    path = torch.full((max_len,), BOS, device=src_encs.device, dtype=torch.long)
     for i in range(1, max_len):
         tgt_encs = model.decode(src_encs, path[:i].unsqueeze(0))
         logits = model.out_proj(tgt_encs[:, -1])
